@@ -1,22 +1,39 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: InternLink UAE API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication operations
+  - name: students
+    description: Student profile operations
+  - name: organizations
+    description: Organization operations
+  - name: internships
+    description: Internship listing operations
+  - name: applications
+    description: Application management
+  - name: milestones
+    description: Internship milestone tracking
+  - name: certificates
+    description: Digital certificate operations
+  - name: recommendations
+    description: AI-powered internship recommendations
+  - name: admin
+    description: Admin operations
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +41,637 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /auth/register:
+    post:
+      operationId: register
+      tags: [auth]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterInput"
+      responses:
+        "201":
+          description: Registered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+      responses:
+        "200":
+          description: Logged in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Logout user
+      responses:
+        "200":
+          description: Logged out
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current user
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /students/profile:
+    get:
+      operationId: getStudentProfile
+      tags: [students]
+      summary: Get own student profile
+      responses:
+        "200":
+          description: Student profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentProfile"
+    put:
+      operationId: updateStudentProfile
+      tags: [students]
+      summary: Update student profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateStudentProfileInput"
+      responses:
+        "200":
+          description: Updated profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentProfile"
+
+  /students/{id}:
+    get:
+      operationId: getStudentById
+      tags: [students]
+      summary: Get student by ID (org/admin only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Student profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentProfile"
+
+  /organizations/profile:
+    get:
+      operationId: getOrgProfile
+      tags: [organizations]
+      summary: Get own organization profile
+      responses:
+        "200":
+          description: Organization profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Organization"
+    put:
+      operationId: updateOrgProfile
+      tags: [organizations]
+      summary: Update organization profile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateOrgProfileInput"
+      responses:
+        "200":
+          description: Updated org profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Organization"
+
+  /organizations:
+    get:
+      operationId: listOrganizations
+      tags: [organizations]
+      summary: List all verified organizations
+      responses:
+        "200":
+          description: List of organizations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Organization"
+
+  /organizations/{id}:
+    get:
+      operationId: getOrganizationById
+      tags: [organizations]
+      summary: Get organization by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Organization
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Organization"
+
+  /internships:
+    get:
+      operationId: listInternships
+      tags: [internships]
+      summary: List internships with optional filters
+      parameters:
+        - name: sector
+          in: query
+          schema:
+            type: string
+        - name: mode
+          in: query
+          schema:
+            type: string
+            enum: [onsite, remote, hybrid]
+        - name: location
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: minDuration
+          in: query
+          schema:
+            type: integer
+        - name: maxDuration
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of internships
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Internship"
+    post:
+      operationId: createInternship
+      tags: [internships]
+      summary: Create a new internship posting (org only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateInternshipInput"
+      responses:
+        "201":
+          description: Created internship
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Internship"
+
+  /internships/{id}:
+    get:
+      operationId: getInternshipById
+      tags: [internships]
+      summary: Get internship by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Internship
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Internship"
+    put:
+      operationId: updateInternship
+      tags: [internships]
+      summary: Update internship (org only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateInternshipInput"
+      responses:
+        "200":
+          description: Updated internship
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Internship"
+    delete:
+      operationId: deleteInternship
+      tags: [internships]
+      summary: Delete internship (org/admin only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /internships/my/posted:
+    get:
+      operationId: getMyPostedInternships
+      tags: [internships]
+      summary: Get internships posted by the logged-in org
+      responses:
+        "200":
+          description: Posted internships
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Internship"
+
+  /applications:
+    post:
+      operationId: applyToInternship
+      tags: [applications]
+      summary: Apply to an internship (student only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApplyInput"
+      responses:
+        "201":
+          description: Application submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+
+  /applications/my:
+    get:
+      operationId: getMyApplications
+      tags: [applications]
+      summary: Get my applications (student)
+      responses:
+        "200":
+          description: Applications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Application"
+
+  /applications/internship/{internshipId}:
+    get:
+      operationId: getApplicationsForInternship
+      tags: [applications]
+      summary: Get all applications for a specific internship (org only)
+      parameters:
+        - name: internshipId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Applications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ApplicationWithStudent"
+
+  /applications/{id}/status:
+    put:
+      operationId: updateApplicationStatus
+      tags: [applications]
+      summary: Update application status (org only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateApplicationStatusInput"
+      responses:
+        "200":
+          description: Updated application
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+
+  /milestones:
+    post:
+      operationId: createMilestone
+      tags: [milestones]
+      summary: Log a milestone/task for an active internship
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMilestoneInput"
+      responses:
+        "201":
+          description: Milestone logged
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Milestone"
+
+  /milestones/application/{applicationId}:
+    get:
+      operationId: getMilestones
+      tags: [milestones]
+      summary: Get milestones for an application
+      parameters:
+        - name: applicationId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Milestones
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Milestone"
+
+  /certificates/my:
+    get:
+      operationId: getMyCertificates
+      tags: [certificates]
+      summary: Get all certificates for the current student
+      responses:
+        "200":
+          description: Certificates
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Certificate"
+
+  /certificates/{id}:
+    get:
+      operationId: getCertificateById
+      tags: [certificates]
+      summary: Get a certificate by ID (public)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Certificate
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Certificate"
+
+  /recommendations:
+    get:
+      operationId: getRecommendations
+      tags: [recommendations]
+      summary: Get AI-powered internship recommendations for the current student
+      responses:
+        "200":
+          description: Ranked recommended internships
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RecommendedInternship"
+
+  /saved-internships:
+    get:
+      operationId: getSavedInternships
+      tags: [internships]
+      summary: Get saved/favorited internships for current student
+      responses:
+        "200":
+          description: Saved internships
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Internship"
+    post:
+      operationId: saveInternship
+      tags: [internships]
+      summary: Save an internship to favorites
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SaveInternshipInput"
+      responses:
+        "201":
+          description: Saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /saved-internships/{internshipId}:
+    delete:
+      operationId: unsaveInternship
+      tags: [internships]
+      summary: Remove internship from favorites
+      parameters:
+        - name: internshipId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Removed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /admin/users:
+    get:
+      operationId: adminListUsers
+      tags: [admin]
+      summary: List all users (admin only)
+      responses:
+        "200":
+          description: Users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/User"
+
+  /admin/organizations:
+    get:
+      operationId: adminListOrganizations
+      tags: [admin]
+      summary: List all organizations pending/approved (admin only)
+      responses:
+        "200":
+          description: Organizations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Organization"
+
+  /admin/organizations/{id}/verify:
+    put:
+      operationId: adminVerifyOrganization
+      tags: [admin]
+      summary: Approve or reject an organization (admin only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VerifyOrgInput"
+      responses:
+        "200":
+          description: Updated organization
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Organization"
+
+  /admin/internships:
+    get:
+      operationId: adminListInternships
+      tags: [admin]
+      summary: List all internships (admin only)
+      responses:
+        "200":
+          description: All internships
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Internship"
+
+  /admin/stats:
+    get:
+      operationId: adminGetStats
+      tags: [admin]
+      summary: Get platform statistics (admin only)
+      responses:
+        "200":
+          description: Platform statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformStats"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +679,483 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+      required: [error]
+
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+      required: [message]
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        role:
+          type: string
+          enum: [student, organization, admin]
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, email, role, createdAt]
+
+    AuthResponse:
+      type: object
+      properties:
+        user:
+          $ref: "#/components/schemas/User"
+        message:
+          type: string
+      required: [user, message]
+
+    RegisterInput:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 6
+        role:
+          type: string
+          enum: [student, organization]
+        name:
+          type: string
+      required: [email, password, role, name]
+
+    LoginInput:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+      required: [email, password]
+
+    StudentProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        name:
+          type: string
+        school:
+          type: string
+        gradeLevel:
+          type: string
+        skills:
+          type: array
+          items:
+            type: string
+        interests:
+          type: array
+          items:
+            type: string
+        preferredSectors:
+          type: array
+          items:
+            type: string
+        city:
+          type: string
+        availability:
+          type: string
+        bio:
+          type: string
+        linkedinUrl:
+          type: string
+        profileCompleteness:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, userId, name]
+
+    UpdateStudentProfileInput:
+      type: object
+      properties:
+        name:
+          type: string
+        school:
+          type: string
+        gradeLevel:
+          type: string
+        skills:
+          type: array
+          items:
+            type: string
+        interests:
+          type: array
+          items:
+            type: string
+        preferredSectors:
+          type: array
+          items:
+            type: string
+        city:
+          type: string
+        availability:
+          type: string
+        bio:
+          type: string
+        linkedinUrl:
+          type: string
+
+    Organization:
+      type: object
+      properties:
+        id:
+          type: integer
+        userId:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        website:
+          type: string
+        sector:
+          type: string
+        location:
+          type: string
+        logoUrl:
+          type: string
+        verificationStatus:
+          type: string
+          enum: [pending, approved, rejected]
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, userId, name, verificationStatus]
+
+    UpdateOrgProfileInput:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        website:
+          type: string
+        sector:
+          type: string
+        location:
+          type: string
+        logoUrl:
+          type: string
+
+    Internship:
+      type: object
+      properties:
+        id:
+          type: integer
+        organizationId:
+          type: integer
+        organizationName:
+          type: string
+        organizationLogoUrl:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        requiredSkills:
+          type: array
+          items:
+            type: string
+        sector:
+          type: string
+        mode:
+          type: string
+          enum: [onsite, remote, hybrid]
+        location:
+          type: string
+        durationWeeks:
+          type: integer
+        workingHours:
+          type: string
+        eligibilityCriteria:
+          type: string
+        applicationDeadline:
+          type: string
+          format: date-time
+        isActive:
+          type: boolean
+        applicationCount:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+      required: [id, organizationId, title, description, sector, mode, isActive]
+
+    CreateInternshipInput:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        requiredSkills:
+          type: array
+          items:
+            type: string
+        sector:
+          type: string
+        mode:
+          type: string
+          enum: [onsite, remote, hybrid]
+        location:
+          type: string
+        durationWeeks:
+          type: integer
+        workingHours:
+          type: string
+        eligibilityCriteria:
+          type: string
+        applicationDeadline:
+          type: string
+          format: date-time
+      required: [title, description, sector, mode]
+
+    UpdateInternshipInput:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        requiredSkills:
+          type: array
+          items:
+            type: string
+        sector:
+          type: string
+        mode:
+          type: string
+          enum: [onsite, remote, hybrid]
+        location:
+          type: string
+        durationWeeks:
+          type: integer
+        workingHours:
+          type: string
+        eligibilityCriteria:
+          type: string
+        applicationDeadline:
+          type: string
+          format: date-time
+        isActive:
+          type: boolean
+
+    Application:
+      type: object
+      properties:
+        id:
+          type: integer
+        studentId:
+          type: integer
+        internshipId:
+          type: integer
+        internshipTitle:
+          type: string
+        organizationName:
+          type: string
+        status:
+          type: string
+          enum: [applied, shortlisted, accepted, rejected, completed]
+        coverLetter:
+          type: string
+        totalHours:
+          type: integer
+        appliedAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [id, studentId, internshipId, status]
+
+    ApplicationWithStudent:
+      type: object
+      properties:
+        id:
+          type: integer
+        studentId:
+          type: integer
+        internshipId:
+          type: integer
+        status:
+          type: string
+          enum: [applied, shortlisted, accepted, rejected, completed]
+        coverLetter:
+          type: string
+        totalHours:
+          type: integer
+        appliedAt:
+          type: string
+          format: date-time
+        student:
+          $ref: "#/components/schemas/StudentProfile"
+      required: [id, studentId, internshipId, status]
+
+    ApplyInput:
+      type: object
+      properties:
+        internshipId:
+          type: integer
+        coverLetter:
+          type: string
+      required: [internshipId]
+
+    UpdateApplicationStatusInput:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [applied, shortlisted, accepted, rejected, completed]
+      required: [status]
+
+    Milestone:
+      type: object
+      properties:
+        id:
+          type: integer
+        applicationId:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        hoursLogged:
+          type: integer
+        skills:
+          type: array
+          items:
+            type: string
+        date:
+          type: string
+          format: date-time
+      required: [id, applicationId, title, hoursLogged]
+
+    CreateMilestoneInput:
+      type: object
+      properties:
+        applicationId:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        hoursLogged:
+          type: integer
+        skills:
+          type: array
+          items:
+            type: string
+        date:
+          type: string
+          format: date-time
+      required: [applicationId, title, hoursLogged]
+
+    Certificate:
+      type: object
+      properties:
+        id:
+          type: string
+        studentId:
+          type: integer
+        studentName:
+          type: string
+        internshipId:
+          type: integer
+        internshipTitle:
+          type: string
+        organizationId:
+          type: integer
+        organizationName:
+          type: string
+        totalHours:
+          type: integer
+        skills:
+          type: array
+          items:
+            type: string
+        issuedAt:
+          type: string
+          format: date-time
+        verificationUrl:
+          type: string
+      required: [id, studentId, internshipId, organizationId, issuedAt]
+
+    RecommendedInternship:
+      type: object
+      properties:
+        internship:
+          $ref: "#/components/schemas/Internship"
+        score:
+          type: number
+        matchReasons:
+          type: array
+          items:
+            type: string
+      required: [internship, score]
+
+    SaveInternshipInput:
+      type: object
+      properties:
+        internshipId:
+          type: integer
+      required: [internshipId]
+
+    VerifyOrgInput:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [approved, rejected]
+        reason:
+          type: string
+      required: [status]
+
+    PlatformStats:
+      type: object
+      properties:
+        totalStudents:
+          type: integer
+        totalOrganizations:
+          type: integer
+        totalInternships:
+          type: integer
+        totalApplications:
+          type: integer
+        totalCompleted:
+          type: integer
+        totalCertificates:
+          type: integer
+        popularSectors:
+          type: array
+          items:
+            type: object
+            properties:
+              sector:
+                type: string
+              count:
+                type: integer
+            required: [sector, count]
+      required: [totalStudents, totalOrganizations, totalInternships, totalApplications, totalCompleted, totalCertificates, popularSectors]

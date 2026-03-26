@@ -1,0 +1,26 @@
+packages:
+  "framer-motion": "For smooth page transitions, list animations, and interactive hover states"
+  "recharts": "For the admin statistics dashboard and organization data visualization"
+  "date-fns": "To cleanly format application dates, deadlines, and milestone logs"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility to resolve tailwind class conflicts"
+  "lucide-react": "Beautiful, consistent icons across the application"
+
+images:
+  - path: "artifacts/internlink-uae/public/images/logo.png"
+    description: "Modern, minimal geometric logo mark combining a graduation cap and a link/connection symbol. Deep teal and emerald green colors on a transparent background."
+    aspect_ratio: "1:1"
+  - path: "artifacts/internlink-uae/public/images/hero-bg.png"
+    description: "Abstract, modern background featuring soft, glowing gradient meshes in deep navy blue, teal, and gold. Professional and technological feel, representing the UAE startup ecosystem."
+    aspect_ratio: "16:9"
+  - path: "artifacts/internlink-uae/public/images/empty-state.png"
+    description: "Clean, minimal vector illustration of a person looking through a telescope or magnifying glass at a digital interface. Used for 'No results found' states. Soft teal and gray tones."
+    aspect_ratio: "1:1"
+  - path: "artifacts/internlink-uae/public/images/avatar-placeholder.png"
+    description: "A very clean, abstract, geometric portrait placeholder avatar. Soft pastel background with white minimalist shapes."
+    aspect_ratio: "1:1"
+
+notes:
+  - Auth is handled via HTTP-only cookies. The frontend uses the /api/auth/me endpoint to determine the current session and role.
+  - Using framer-motion for page-level transitions.
+  - Orval generated React Query hooks are imported from @workspace/api-client-react.
