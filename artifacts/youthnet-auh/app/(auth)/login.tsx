@@ -54,6 +54,7 @@ export default function LoginScreen() {
       await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       queryClient.clear();
       setUser(data.user);
+      router.replace("/(tabs)");
     } catch (err: unknown) {
       const msg =
         err instanceof Error ? err.message : "Login failed. Please try again.";

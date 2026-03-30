@@ -1,0 +1,71 @@
+Synthesis and Research Gap
+The reviewed literature and studies show that the implementation of digital platforms helps in enhancing the accessibility of internship opportunities for students as a result of the centralization of information and the ease of the application process. AI-powered systems take this a step further by offering personalized recommendations based on the skills, interests and preferences of students, making the search more efficient and relevant.
+
+Additionally, features such as the internship tracking and digital certification help students to document their experiences and become more employable. Overall, the combination of centralized platforms, AI technology and digital records makes for a more effective and modern internship system for students.
+
+
+
+
+
+
+
+
+
+
+CHAPTER III
+METHODOLOGY
+Research and Development Design
+This study follows a prototype-based system development methodology. The methodology encompasses the sequential design, development, and preliminary assessment of an AI-driven internship matching platform for students in the United Arab Emirates. The system uses AI to suggest internships based on user profiles, preferences, and how much they interact with the site.
+
+The development process adheres to the standard phases of system development research:
+Requirement Analysis: Getting and looking at both functional and non-functional requirements from students and internship providers.
+System Design: Designing the system means making the architecture, database schema, user interface, and AI recommendation workflow.
+Prototype Development: Building a working prototype of the website using common web technologies and AI integration libraries.
+Testing and Evaluation: Doing initial usability and functional tests with a small group of student users to see if the idea is feasible and useful.
+
+This method lets the researchers try out different AI recommendation methods, like matching based on keywords or similarity. 
+
+
+System Architecture
+Hardware Components
+Personal Computer (PC): This is the main piece of hardware used for system development. It hosts the local server, development tools, and database environment during prototyping.
+
+Software Components
+Programming Languages:  HTML, CSS, JavaScript, and Python (for AI logic development).
+
+Development Frameworks and Libraries:  
+
+Interface Design: Figma was used to design and prototype the user interface of the proposed internship platform. The created interface designs were then translated into functional web pages using frontend development tools and, where applicable, assisted by AI-powered design-to-code conversion platforms.
+
+Database Platform:  
+
+AI Integration: AI algorithms process user data to generate personalized internship recommendations and track progress analytics.
+
+Web Hosting and Deployment: Initial deployment may use a cloud‑based platform such as GitHub Pages or AWS for testing purposes. idk doe
+
+Materials and Components
+The primary research instrument used was a structured questionnaire designed to measure the socio-emotional readiness of students. The questionnaire was adapted from established socio-emotional frameworks, including the CASEL competencies, and modified to fit the context of college preparation. Items were divided into three domains:
+Self-Management – emotional control, time management, stress handling, and perseverance.
+
+
+Relationship Skills – communication, cooperation, conflict resolution, and empathy.
+
+
+Responsible Decision-Making – problem identification, evaluation of consequences, and ethical judgment.
+
+
+
+Algorithm / Program Flowchart
+The researchers will sought approval from the research supervisor 
+before conducting the study.
+
+
+Once approved, validated questionnaires will be distributed to Grade Grade 12 STEM students on the cluster groups of  (ABD)  during their break periods, Cluster Group C was excluded to ensure an ethical survey with limited bias or influence from the researchers.
+Students were briefed about the study’s purpose, assured of confidentiality, and informed that participation was voluntary.
+Completed questionnaires were collected and checked for completeness.
+
+
+Responses were encoded into tables for statistical processing.
+
+
+The data were analyzed using…………… to determine significant differences among groups.The primary research instrument used in this study was a structured questionnaire developed specifically to measure the socio-emotional readiness of Senior High School STEM students in preparation for college. The questionnaire was based on the five socio-emotional domains identified by the Collaborative for Academic, Social, and Emotional Learning (CASEL), but only the three domains relevant to this study—self-management, relationship skills, and responsible decision-making—were included.

@@ -60,6 +60,7 @@ export default function RegisterScreen() {
       await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       queryClient.clear();
       setUser(data.user);
+      router.replace("/(tabs)");
     } catch (err: unknown) {
       const msg =
         err instanceof Error
