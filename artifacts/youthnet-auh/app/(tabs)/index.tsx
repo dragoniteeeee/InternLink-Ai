@@ -2,15 +2,12 @@ import { Feather } from "@expo/vector-icons";
 import {
   useGetRecommendations,
   useGetStudentProfile,
-  useGetMe,
 } from "@workspace/api-client-react";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
-import * as Haptics from "expo-haptics";
 import React from "react";
 import {
   ActivityIndicator,
-  FlatList,
   Platform,
   Pressable,
   ScrollView,
@@ -172,11 +169,11 @@ export default function HomeScreen() {
               ) : recommendations && recommendations.length > 0 ? (
                 recommendations.slice(0, 5).map((rec) => (
                   <InternshipCard
-                    key={rec.id}
-                    internship={rec}
+                    key={rec.internship.id}
+                    internship={rec.internship}
                     score={rec.score}
                     theme={theme}
-                    onPress={() => router.push(`/internship/${rec.id}`)}
+                    onPress={() => router.push(`/internship/${rec.internship.id}`)}
                   />
                 ))
               ) : (

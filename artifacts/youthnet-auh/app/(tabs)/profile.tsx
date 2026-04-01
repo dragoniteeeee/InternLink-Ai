@@ -1,7 +1,6 @@
 import { Feather } from "@expo/vector-icons";
 import {
   useGetStudentProfile,
-  useUpdateStudentProfile,
   useGetMyCertificates,
   customFetch,
 } from "@workspace/api-client-react";
@@ -112,8 +111,8 @@ export default function ProfileScreen() {
         }),
         headers: { "Content-Type": "application/json" },
       });
-      queryClient.invalidateQueries({ queryKey: ["getStudentProfile"] });
-      queryClient.invalidateQueries({ queryKey: ["getRecommendations"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/students/profile"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/recommendations"] });
       await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       setIsEditing(false);
     } catch (err) {
@@ -136,6 +135,7 @@ export default function ProfileScreen() {
           } catch {}
           queryClient.clear();
           signOut();
+          router.replace("/(auth)/login");
         },
       },
     ]);

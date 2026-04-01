@@ -1,5 +1,5 @@
 import { Feather } from "@expo/vector-icons";
-import { useGetMyApplications, useGetMilestones } from "@workspace/api-client-react";
+import { useGetMyApplications } from "@workspace/api-client-react";
 import { router } from "expo-router";
 import React, { useState } from "react";
 import {
